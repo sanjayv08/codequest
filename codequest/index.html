@@ -1,0 +1,82 @@
+  <!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeQuest — Level up your coding skills</title>
+  <meta name="description" content="CodeQuest is a gamified coding challenge platform: solve problems, earn XP, unlock badges and climb the leaderboard.">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cq_theme')||'dark')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="land-nav">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span>Code<span class="grad-text">Quest</span></span></a>
+      <div class="spacer"></div>
+      <button class="icon-btn theme-btn" onclick="UI.toggleTheme()" aria-label="Toggle theme">🌙</button>
+      <div id="navCta" class="row">
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up free</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill pill-xp">🎮 Learn to code like you play a game</span>
+      <h1>Solve challenges. Earn XP. <span class="grad-text">Become a legend.</span></h1>
+      <p>CodeQuest turns coding practice into an adventure. Solve JavaScript challenges in a live editor, level up, keep streaks alive and climb the leaderboard.</p>
+      <div class="row" id="heroCta">
+        <a href="signup.html" class="btn btn-primary btn-lg">Start your quest →</a>
+        <button class="btn btn-lg" id="demoBtn">Try the demo account</button>
+      </div>
+      <div class="hero-code">
+        <div class="bar"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i><span class="muted small" style="margin-left:10px">two-sum.js — +100 XP</span></div>
+<pre><span class="tok-k">function</span> <span class="tok-f">twoSum</span>(nums, target) {
+  <span class="tok-k">const</span> seen = <span class="tok-k">new</span> <span class="tok-f">Map</span>();
+  <span class="tok-k">for</span> (<span class="tok-k">let</span> i = <span class="tok-n">0</span>; i &lt; nums.length; i++) {
+    <span class="tok-k">if</span> (seen.<span class="tok-f">has</span>(target - nums[i])) <span class="tok-k">return</span> [seen.<span class="tok-f">get</span>(target - nums[i]), i];
+    seen.<span class="tok-f">set</span>(nums[i], i);
+  }
+}
+<span class="tok-c">// ✅ All 4 tests passed · ⚡ Speed bonus +20 XP · 🏅 Badge unlocked: Sharpshooter</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="features">
+      <div class="card feature"><div class="ico">⚔️</div><h3>16 hand-picked challenges</h3><p>From warm-ups to hard algorithm problems — strings, arrays, math, data structures and more.</p></div>
+      <div class="card feature"><div class="ico">💻</div><h3>Live in-browser editor</h3><p>Write code, run tests instantly with visible and hidden test cases, and see console output.</p></div>
+      <div class="card feature"><div class="ico">💎</div><h3>XP, levels & bonuses</h3><p>Earn XP for every solve, with speed and first-try bonuses. Hints cost a little XP, so think first!</p></div>
+      <div class="card feature"><div class="ico">🏅</div><h3>15 badges to unlock</h3><p>First Blood, Speed Demon, Giant Slayer, Night Owl… can you collect them all?</p></div>
+      <div class="card feature"><div class="ico">🔥</div><h3>Daily streaks</h3><p>Solve something every day to grow your streak. A fresh Daily Challenge gives bonus XP.</p></div>
+      <div class="card feature"><div class="ico">🏆</div><h3>Leaderboard</h3><p>See where you rank against other coders and chase the top of the podium.</p></div>
+    </section>
+
+    <h2 class="section-title">How it works</h2>
+    <p class="center muted">Four steps from zero to hero</p>
+    <section class="how">
+      <div class="card"><h3>Create an account</h3><p class="muted small">Sign up in seconds — secured with hashed passwords and a recovery question.</p></div>
+      <div class="card"><h3>Pick a challenge</h3><p class="muted small">Filter by difficulty, category or status and pick your next quest.</p></div>
+      <div class="card"><h3>Code & submit</h3><p class="muted small">Run the sample tests, then submit to face the hidden ones.</p></div>
+      <div class="card"><h3>Level up</h3><p class="muted small">Collect XP and badges, keep your streak and climb the ranks.</p></div>
+    </section>
+
+    <section class="card cta">
+      <h2>Ready to start your quest?</h2>
+      <p class="muted mt-1 mb-2">It's free and your progress is saved automatically.</p>
+      <a href="signup.html" class="btn btn-primary btn-lg">Create free account</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row"><span>© <span id="yr"></span> CodeQuest · Built with HTML, CSS & JavaScript</span><span class="spacer"></span><a href="login.html">Log in</a><a href="signup.html">Sign up</a></div>
+  </footer>
+
+  <script src="assets/js/challenges.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — CodeQuest</title>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cq_theme')||'dark')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span>Code<span class="grad-text">Quest</span></span></a>
+      <div>
+        <h2>Welcome back,<br><span class="grad-text">adventurer.</span></h2>
+        <p class="muted">Your streak is waiting. Pick up right where you left off.</p>
+        <ul>
+          <li><span>🔥</span><span>Keep your daily streak alive</span></li>
+          <li><span>📅</span><span>A new Daily Challenge every day</span></li>
+          <li><span>🏅</span><span>15 badges waiting to be unlocked</span></li>
+        </ul>
+      </div>
+      <p class="muted small">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in the editor to run your code.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Log in</h1>
+        <p class="muted mb-3">New here? <a href="signup.html">Create an account</a></p>
+
+        <div id="formAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="identifier">Username or email</label>
+            <input class="input" id="identifier" name="identifier" autocomplete="username" placeholder="e.g. coder_123 or you@mail.com" required>
+          </div>
+          <div class="form-group">
+            <div class="row" style="justify-content:space-between"><label for="password">Password</label><a href="forgot.html" class="small">Forgot password?</a></div>
+            <div class="input-wrap">
+              <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+              <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+            </div>
+            <div class="field-msg" id="capsMsg"></div>
+          </div>
+          <div class="form-group row" style="justify-content:space-between">
+            <label class="checkbox"><input type="checkbox" id="remember" checked> Remember me for 30 days</label>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="submitBtn">Log in</button>
+        </form>
+
+        <div class="divider">or</div>
+        <button class="btn btn-block" id="demoBtn">🎮 Continue with demo account</button>
+        <p class="muted small center mt-2"><a href="index.html">← Back to home</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/challenges.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

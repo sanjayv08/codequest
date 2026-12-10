@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset password — CodeQuest</title>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cq_theme')||'dark')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="logo" href="index.html"><span class="logo-mark">&lt;/&gt;</span><span>Code<span class="grad-text">Quest</span></span></a>
+      <div>
+        <h2>Lost your key?<br><span class="grad-text">No problem.</span></h2>
+        <p class="muted">Answer your security question and choose a new password. Your XP and badges stay safe.</p>
+      </div>
+      <p class="muted small">For your security, wrong answers are rate-limited.</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Reset password</h1>
+        <p class="muted mb-3">Remembered it? <a href="login.html">Back to log in</a></p>
+        <div id="formAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="step1" novalidate>
+          <div class="form-group">
+            <label for="identifier">Username or email</label>
+            <input class="input" id="identifier" autocomplete="username" placeholder="Your username or email">
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Continue</button>
+        </form>
+
+        <form id="step2" class="hidden" novalidate>
+          <div class="card mb-2" style="padding:14px 16px">
+            <div class="muted small">Security question for <b id="whoLabel"></b></div>
+            <div id="questionLabel" style="font-weight:600;margin-top:4px"></div>
+          </div>
+          <div class="form-group">
+            <label for="answer">Your answer</label>
+            <input class="input" id="answer" autocomplete="off" placeholder="Not case-sensitive">
+          </div>
+          <div class="form-group">
+            <label for="newPw">New password</label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="newPw" autocomplete="new-password" placeholder="At least 8 characters, Aa + number">
+              <button type="button" class="pw-toggle">Show</button>
+            </div>
+            <div class="strength"><span id="strengthBar"></span></div>
+          </div>
+          <div class="form-group">
+            <label for="newPw2">Confirm new password</label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="newPw2" autocomplete="new-password" placeholder="Repeat password">
+              <button type="button" class="pw-toggle">Show</button>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" id="backBtn">← Back</button>
+            <button class="btn btn-primary" style="flex:1" type="submit" id="resetBtn">Reset password</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/challenges.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/forgot.js"></script>
+</body>
+</html>
